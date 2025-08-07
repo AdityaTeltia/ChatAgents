@@ -1,0 +1,31 @@
+The application is a interface to create/generate chatbots with knowlege base.  
+The application will have a login/logout functionality using Clerk.
+Generated chatbots will be script embedding which user can copy paste into their website and chatbot will appear in their website.
+Each chat is basically a support ticket that will be visible for the user in their dashboard with status of whether the ticket is open or closed. 
+User should be able to see the chat history and reply to their user.
+
+So basically chatbot will try to resolve the user query if the query is out of scope it will escalate the ticket to human agent, which can see the ticket and chat history in their dashboard and reply to the user.
+
+Reference: https://www.chatbase.co/
+
+APIs needed:
+    /login (Clerk)
+    /logout (Clerk)
+    /create-agent with Knowledge Base and system prompt using Lyzr AI APIs and generate script embedding for the chatbot
+    /create-ticket (user)
+    /get-ticket (user)
+    /reply-ticket (user)
+    /get-all-tickets (user)
+    /get-ticket-by-id (user)
+    /get-ticket-by-status (user)
+    /get-ticket-by-priority (user)
+    /get-ticket-by-agent (user)
+
+
+what this agent do:
+    /create-agent with Knowledge Base using Lyzr AI APIs 
+    This agent will answer to user questions based on the knowledge base, this agent will appear in a chatbot kind of section which our user will get upon creating agent.
+
+
+There will be another agent that will monitor each chat and if the chat is not resolved in 10 minutes it will escalate the ticket to human agent.
+There will be third agent that will monitor each chat and based on the chat history it will generate a summary of a chat, also will rate the first agent and suggest improvements in the first agent it can be system prompt or knowledge base improvements.

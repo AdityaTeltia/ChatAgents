@@ -13,9 +13,9 @@ curl --location 'https://rag-prod.studio.lyzr.ai/v3/rag/' \
 --header 'sec-fetch-mode: cors' \
 --header 'sec-fetch-site: same-site' \
 --header 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36' \
---header 'x-api-key: sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT' \
+--header 'x-api-key: '"$LYZR_API_KEY"'' \
 --data '{
-    "user_id": "sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT",
+    "user_id": "<your-lyzr-user-id>",
     "description": "aditya-demo",
     "semantic_data_model": false,
     "name": "aditya-demo",
@@ -31,7 +31,7 @@ curl --location 'https://rag-prod.studio.lyzr.ai/v3/rag/' \
 Response:
 {
     "id": "6894f4e22030c757eb121043",
-    "user_id": "sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT",
+    "user_id": "<your-lyzr-user-id>",
     "llm_credential_id": "lyzr_openai",
     "embedding_credential_id": "lyzr_openai",
     "vector_db_credential_id": "lyzr_qdrant",
@@ -58,7 +58,7 @@ curl --location 'https://rag-prod.studio.lyzr.ai/v3/parse/pdf/' \
 --header 'sec-fetch-mode: cors' \
 --header 'sec-fetch-site: same-site' \
 --header 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \
---header 'x-api-key: sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT' \
+--header 'x-api-key: '"$LYZR_API_KEY"'' \
 --form 'file=@"/Users/aditya/Downloads/Conference_paper_.pdf"' \
 --form 'data_parser="llmsherpa"'
 
@@ -1850,7 +1850,7 @@ curl --location 'https://rag-prod.studio.lyzr.ai/v3/rag/train/6894f4e22030c757eb
 --header 'sec-fetch-mode: cors' \
 --header 'sec-fetch-site: same-site' \
 --header 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \
---header 'x-api-key: sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT' \
+--header 'x-api-key: '"$LYZR_API_KEY"'' \
 --data-raw '[
     {
         "id_": "907942e7-13b5-407a-a791-f90430ac02c1",
@@ -3642,7 +3642,7 @@ curl 'https://agent-prod.studio.lyzr.ai/v3/agents/template/single-task' \
   -H 'sec-fetch-mode: cors' \
   -H 'sec-fetch-site: same-site' \
   -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \
-  -H 'x-api-key: sk-default-Hv1PRGYYRqUO68bdL3weL5mxFFZmoLLT' \
+  -H 'x-api-key: '"$LYZR_API_KEY"'' \
   --data-raw '{"name":"aditya-test-agent","description":"testing agent","agent_role":"You are an expert customer support agent","agent_goal":"Your goal is to address and solve customer inquiries","agent_instructions":"","examples":null,"tool":"","tool_usage_description":"{}","provider_id":"OpenAI","model":"gpt-4o-mini","temperature":0.7,"top_p":0.9,"llm_credential_id":"lyzr_openai","features":[{"type":"KNOWLEDGE_BASE","config":{"lyzr_rag":{"base_url":"https://rag-prod.studio.lyzr.ai","rag_id":"6894f4e22030c757eb121043","rag_name":"aditya-demo","params":{"top_k":5,"retrieval_type":"basic","score_threshold":0.5}},"agentic_rag":[]},"priority":0}],"managed_agents":[],"response_format":{"type":"text"}}'
 
 Response:
